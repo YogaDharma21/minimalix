@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .mark { fill: #151514; }
+    @media (prefers-color-scheme: dark) {
+      .mark { fill: #f4f4f2; }
+    }
+  </style>
+  <rect class="mark" x="10" y="12" width="44" height="10.5" rx="2" />
+  <rect class="mark" x="10" y="29" width="10" height="23" rx="2" />
+  <rect class="mark" x="27" y="29" width="10" height="14" rx="2" />
+  <rect class="mark" x="44" y="29" width="10" height="23" rx="2" />
+</svg>

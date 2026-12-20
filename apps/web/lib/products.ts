@@ -1,35 +1,53 @@
-export interface ProductEntry {
+export type ProjectItem = {
+  id: "minifocus" | "minicheck" | "minisub" | "minimemo";
   name: string;
-  description: string;
-  tags: string[];
+  whisper: string;
   href: string;
-  homepage?: string;
-  image: string;
-}
+};
 
-export const products: ProductEntry[] = [
+export type SocialLink = {
+  label: string;
+  href: string;
+};
+
+export const products: ProjectItem[] = [
   {
-    name: "Focus",
-    description: "A minimalist productivity app to stay in the flow.",
-    tags: ["Productivity"],
-    href: "https://github.com/YogaDharma21/focus",
-    homepage: "https://focustrackers.my.id",
-    image: "/projects/focus.png",
+    id: "minifocus",
+    name: "MiniFocus",
+    whisper: "Focus timer",
+    href: "https://github.com/YogaDharma21/minifocus",
   },
   {
-    name: "SubKeep",
-    description: "Track subscriptions, billing cycles, and monthly spending.",
-    tags: ["Finance"],
-    href: "https://github.com/YogaDharma21/subkeep",
-    homepage: "https://subkeeps.my.id/",
-    image: "/projects/subkeep.png",
+    id: "minicheck",
+    name: "MiniCheck",
+    whisper: "Checklists",
+    href: "https://github.com/YogaDharma21/minicheck",
   },
   {
-    name: "PocketCheck",
-    description: "Routines and checklists with progress tracking.",
-    tags: ["Routines"],
-    href: "https://github.com/YogaDharma21/pocket-check",
-    homepage: "https://www.pocketchecker.my.id/",
-    image: "/projects/pocket-check.png",
+    id: "minisub",
+    name: "MiniSub",
+    whisper: "Subscriptions",
+    href: "https://github.com/YogaDharma21/minisub",
+  },
+  {
+    id: "minimemo",
+    name: "MiniMemo",
+    whisper: "Quick notes",
+    href: "https://github.com/YogaDharma21/minimemo",
+  },
+];
+
+export const socialLinks: SocialLink[] = [
+  {
+    label: "GitHub",
+    href: "https://github.com/yogaDharma21/",
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/ida-bagus-yoga-dharma-putra/",
+  },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/yogadharmaputra_/",
   },
 ];

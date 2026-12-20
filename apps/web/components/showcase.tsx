@@ -104,6 +104,7 @@ export function Showcase() {
   const applyMobileIndex = useCallback(
     (index: number, shouldScroll: boolean) => {
       const clamped = Math.max(0, Math.min(products.length - 1, index));
+      if (clamped === activeIndexRef.current) return;
       activeIndexRef.current = clamped;
       setActiveIndex(clamped);
       if (shouldScroll) {
@@ -306,9 +307,20 @@ export function Showcase() {
               aria-label="Projects"
               onPointerLeave={() => {
                 if (!desktopQueryRef.current?.matches) return;
-                if (!listRef.current?.querySelector(":focus-visible")) {
-                  clearDesktopActive();
+                const focused =
+                  listRef.current?.querySelector<HTMLAnchorElement>(
+                    ".project-row:focus-visible"
+                  );
+                if (focused) {
+                  const focusedIndex = products.findIndex(
+                    (product) => product.id === focused.dataset.project
+                  );
+                  if (focusedIndex >= 0) {
+                    activateRow(focusedIndex);
+                    return;
+                  }
                 }
+                clearDesktopActive();
               }}
             >
               {products.map((project, index) => {

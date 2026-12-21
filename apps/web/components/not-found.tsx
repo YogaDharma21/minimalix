@@ -1,29 +1,26 @@
 import Link from "next/link";
-import { Button } from "@workspace/ui/components/button";
 
 export default function NotFound() {
   return (
-    <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 text-center">
-      <p className="pointer-events-none absolute inset-0 flex select-none items-center justify-center font-black text-[40vw] text-foreground/2 leading-none">
+    <main className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-background px-6 text-center text-foreground">
+      <p
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 flex select-none items-center justify-center font-mono text-[40vw] font-semibold leading-none text-foreground/[0.03]"
+      >
         404
       </p>
       <div className="relative z-10">
-        <h1 className="font-medium text-4xl/none tracking-tight">
-          Page not found
-        </h1>
-        <p className="mx-auto mt-5 max-w-sm text-lg text-muted-foreground">
-          The page you&apos;re looking for doesn&apos;t exist or may have been
-          moved.
+        <h1 className="text-3xl font-medium tracking-tight">Page not found</h1>
+        <p className="mt-3 text-sm text-muted-foreground">
+          This page does not exist.
         </p>
-        <div className="mt-8 flex justify-center gap-3">
-          <Button asChild>
-            <Link href="/">Go home</Link>
-          </Button>
-          <Button asChild variant="outline">
-            <Link href="/">Back to home</Link>
-          </Button>
-        </div>
+        <Link
+          href="/"
+          className="mt-6 inline-block text-sm text-foreground underline underline-offset-4 transition-colors hover:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+        >
+          Back to home
+        </Link>
       </div>
-    </div>
+    </main>
   );
 }
